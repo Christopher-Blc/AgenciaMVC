@@ -54,6 +54,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Repositories\ClientesRepositorio.cs" />
     <Compile Include="Properties\AgenciaModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -79,6 +80,8 @@
     <Compile Include="Properties\Viajes.cs">
       <DependentUpon>AgenciaModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Repositories\ReservasRepositorio.cs" />
+    <Compile Include="Repositories\ViajesRepositorio.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />

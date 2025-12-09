@@ -10,11 +10,21 @@ using System.Windows.Forms;
 
 namespace AgenciaMVC.View
 {
-    public partial class Form1 : Form
+    public partial class frmClientes : Form
     {
-        public Form1()
+        public frmClientes()
         {
             InitializeComponent();
+        }
+
+        private void dgvClientes_SelectionChanged(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void btnCrear_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
