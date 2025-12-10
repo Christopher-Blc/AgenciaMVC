@@ -1,0 +1,30 @@
+CREATE DATABASE AgenciaViajes;
+GO
+USE AgenciaViajes;
+GO
+-- Tabla Clientes
+CREATE TABLE Clientes (
+ IdCliente INT IDENTITY(1,1) PRIMARY KEY,
+ Nombre NVARCHAR(100) NOT NULL,
+ Apellidos NVARCHAR(150) NOT NULL,
+ Email NVARCHAR(150) NOT NULL UNIQUE
+);
+GO
+-- Tabla Viajes
+CREATE TABLE Viajes (
+ IdViaje INT IDENTITY(1,1) PRIMARY KEY,
+ Destino NVARCHAR(120) NOT NULL,
+ Precio DECIMAL(10,2) NOT NULL,
+ PlazasDisponibles INT NOT NULL
+);
+GO
+-- Tabla Reservas
+CREATE TABLE Reservas (
+ IdReserva INT IDENTITY(1,1) PRIMARY KEY,
+ IdCliente INT NOT NULL,
+ IdViaje INT NOT NULL,
+ FechaReserva DATE NOT NULL,
+ FOREIGN KEY (IdCliente) REFERENCES Clientes(IdCliente),
+ FOREIGN KEY (IdViaje) REFERENCES Viajes(IdViaje)
+);
+GO

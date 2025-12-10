@@ -25,6 +25,8 @@ namespace AgenciaMVC.Controller.APIs
             return email.Contains("@") && email.Contains(".");
         }
 
+        
+
         //Listar
         public List<Clientes> Listar()
         {
@@ -35,6 +37,7 @@ namespace AgenciaMVC.Controller.APIs
         public void Crear(String nombre, String apellidos, String email)
         {
             bool valido = true;
+            bool emailDuplicado = false;
 
             //comprobar campos vacios
             if (String.IsNullOrWhiteSpace(nombre) || String.IsNullOrWhiteSpace(apellidos) || String.IsNullOrWhiteSpace(email))
@@ -49,6 +52,22 @@ namespace AgenciaMVC.Controller.APIs
             {
                 valido = false;
                 throw new Exception("Formato de Email incorrecto");
+            }
+
+            //foreach para comprobar duplicado de email
+            foreach (var item in repo.Seleccionar())
+            {
+                if (item.Email.ToLower() == email.ToLower())
+                {
+                    emailDuplicado = true;
+                }
+            }
+
+
+            if (emailDuplicado)
+            {
+                valido = false;
+                throw new Exception("Ya existe un cliente con este correo.");
             }
 
             //si todo se ha podido validar , creamos el usuario y lo guardamos
@@ -70,6 +89,7 @@ namespace AgenciaMVC.Controller.APIs
         public void Editar(int idCliente , String nombre, String apellidos, String email)
         {
             bool valido = true;
+            bool emailDuplicado = false;
 
             //comprobar campos vacios
             if (String.IsNullOrWhiteSpace(nombre) || String.IsNullOrWhiteSpace(apellidos) || String.IsNullOrWhiteSpace(email))
@@ -86,10 +106,30 @@ namespace AgenciaMVC.Controller.APIs
                 throw new Exception("Formato de Email incorrecto");
             }
 
+            //foreach para comprobar duplicado de email
+            foreach (var item in repo.Seleccionar())
+            {
+                // Si encuentra un email igual PERO de otro cliente → duplicado
+                if (item.Email.ToLower() == email.ToLower()
+                    && item.IdCliente != idCliente)
+                {
+                    emailDuplicado = true;
+                    break;
+                }
+            }
+
+
+
+            if (emailDuplicado)
+            {
+                valido = false;
+                throw new Exception("Ya existe un cliente con este correo.");
+            }
+
             //si todo se ha podido validar , creamos el usuario y lo guardamos
             if (valido)
             {
-                Clientes nuevoCliente = new Clientes
+                Clientes clienteEditado = new Clientes
                 {
                     //pasar id!!!
                     IdCliente = idCliente,
@@ -98,7 +138,7 @@ namespace AgenciaMVC.Controller.APIs
                     Email = email
                 };
 
-                repo.Editar(nuevoCliente);
+                repo.Editar(clienteEditado);
             }
         }
 

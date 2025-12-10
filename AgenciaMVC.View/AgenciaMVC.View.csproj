@@ -118,6 +118,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\AgenciaMVC.Controller\AgenciaMVC.Controller.csproj">
+      <Project>{d0fc8c6d-c249-41d6-a9b1-11737310a4ec}</Project>
+      <Name>AgenciaMVC.Controller</Name>
+    </ProjectReference>
     <ProjectReference Include="..\AgenciaMVC.Model\AgenciaMVC.Model.csproj">
       <Project>{4028cad7-59f6-4227-a913-8c27e3ad17f8}</Project>
       <Name>AgenciaMVC.Model</Name>

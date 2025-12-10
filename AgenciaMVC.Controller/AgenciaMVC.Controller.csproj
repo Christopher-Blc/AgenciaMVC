@@ -52,22 +52,20 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="APIs\ClientesAPI.cs" />
+    <Compile Include="APIs\ReservasAPI.cs" />
+    <Compile Include="APIs\ViajesAPI.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AgenciaMVC.Model\AgenciaMVC.Model.csproj">
       <Project>{4028cad7-59f6-4227-a913-8c27e3ad17f8}</Project>
       <Name>AgenciaMVC.Model</Name>
     </ProjectReference>
-    <ProjectReference Include="..\AgenciaMVC.View\AgenciaMVC.View.csproj">
-      <Project>{7b40fc1b-cf53-4a4e-87a5-2414a55c035d}</Project>
-      <Name>AgenciaMVC.View</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config" />
-    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

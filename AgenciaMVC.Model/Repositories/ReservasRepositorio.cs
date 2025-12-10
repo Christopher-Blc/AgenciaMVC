@@ -58,5 +58,17 @@ namespace AgenciaMVC.Model.Repositories
         {
             return _context.Reservas.Find(id);
         }
+
+        //Buscar por Cliente
+        public List<Reservas> BuscarPorCliente(int idCliente)
+        {
+            return _context.Reservas.Where(r => r.IdCliente == idCliente).ToList();
+        }
+
+        //Buscar por Viaje
+        public List<Reservas> BuscarPorViaje(int idViaje)
+        {
+            return _context.Reservas.Where(r => r.IdViaje == idViaje).ToList();
+        }
     }
 }

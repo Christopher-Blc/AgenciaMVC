@@ -36,6 +36,11 @@ namespace AgenciaMVC.Controller.APIs
             return repo.Seleccionar();
         }
 
+
+
+        
+
+
         //Crear
         public void Crear(int idCliente, int idViaje , DateTime fechaReserva)
         {
@@ -59,6 +64,12 @@ namespace AgenciaMVC.Controller.APIs
             {
                 valido = false;
                 throw new Exception("No quedan plazas para este viaje");
+            }
+
+            if (fechaReserva < DateTime.Today)
+            {
+                valido = false;
+                throw new Exception("La fecha de la reserva no puede ser anterior a hoy.");
             }
 
 
